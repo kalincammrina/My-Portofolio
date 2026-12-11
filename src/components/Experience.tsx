@@ -14,7 +14,6 @@ export default function Experience() {
               The internships and <span className="gradient-text">traineeships</span> behind the work.
             </>
           }
-          description="Internships and traineeships only — newest first, exactly as recorded on my resume."
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center">
