@@ -242,9 +242,13 @@ export default function Hero() {
                 download
                 aria-label="Download resume"
                 title="Download resume"
-                className="btn btn-ghost group size-11 shrink-0 p-0"
+                className="btn btn-primary group shrink-0"
               >
-                <Download className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+                <Download
+                  className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+                Resume
               </a>
             </motion.div>
 
