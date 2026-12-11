@@ -21,7 +21,7 @@ const quickFacts = [
 
 const rightNow = [
   { label: "building", value: "AI-enhanced interfaces, Django components and small data tools" },
-  { label: "exploring", value: "Cloud fundamentals, Linux administration and Power BI reporting" },
+  { label: "exploring", value: "cloud infrastructure, cyber security and Linux administration" },
   { label: "based in", value: person.location },
 ];
 
@@ -44,21 +44,23 @@ export default function About() {
           <Reveal className="lg:col-span-7">
             <div className="flex h-full flex-col">
               <p className="text-lg leading-relaxed text-[var(--text)] sm:text-xl">
-                I&apos;m a third-year Computer Science Engineering student at KPR Institute of Engineering
-                and Technology, interested in the space where software development, cloud platforms and
-                data meet.
+                I&apos;m Kalin — a developer in progress. I like everything that happens behind the
+                screen: code and operating systems, cloud infrastructure, cyber security and intelligent
+                applications.
               </p>
               <p className="mt-6 text-[0.95rem] leading-relaxed text-[var(--muted)]">
-                I learn by building — picking up new tools, working out how the pieces of a system fit
-                together, and turning the idea into something that actually runs. Most of the week goes
-                into AI-flavoured interfaces, Django components, and a Linux box I keep breaking on
-                purpose, because that is the only way the RHCSA material ever stuck.
+                I enjoy joining technologies that look unrelated. I test unusual ideas, and I turn
+                curiosity into working prototypes. Cloud is the field I want to work in, and cyber
+                security, AI and the web are the parts I keep coming back to.
               </p>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-[var(--muted)]">
-                What I have shipped is small but honest: a mentor–learner prototype, a hackathon build that
-                clawed its way into a national final, and a dashboard that replaced a spreadsheet nobody
-                wanted to open. I&apos;m currently looking for opportunities where I can contribute, learn
-                from experienced teams, and grow as a software or cloud-focused engineer.
+                I don&apos;t want to limit myself to one domain. Technology is too large to explore only
+                one corner of it. So I study Computer Science at KPR Institute of Engineering and
+                Technology, break a Linux box on purpose, and build the next small thing.
+              </p>
+
+              <p className="mt-8 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.18em] text-[var(--accent-2)]">
+                Currently learning · Constantly experimenting · Always building
               </p>
 
               <a
@@ -110,14 +112,13 @@ export default function About() {
                     </div>
                   ))}
                 </dl>
-
               </div>
             </Reveal>
           </div>
         </div>
 
         <Reveal delay={0.05} className="mt-4">
-          <div className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-7">
+          <div className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
             <div className="flex items-center gap-3 sm:w-44 sm:shrink-0">
               <span className="grid size-9 place-items-center rounded-lg border border-[var(--border)] text-[var(--accent-2)]">
                 <Languages className="size-4" aria-hidden="true" />
@@ -138,8 +139,8 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={0.05} className="mt-4">
-          <div className="flex flex-col gap-5 rounded-2xl border border-[var(--border)] px-5 py-5 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3 sm:w-56 sm:shrink-0">
+          <div className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
+            <div className="flex items-center gap-3 sm:w-44 sm:shrink-0">
               <span className="grid size-9 place-items-center rounded-lg border border-[var(--border)] text-[var(--accent-2)]">
                 <Compass className="size-4" aria-hidden="true" />
               </span>
@@ -147,16 +148,14 @@ export default function About() {
                 Focus areas
               </p>
             </div>
-            <div className="marquee-mask relative w-full overflow-hidden">
-              <div className="marquee-track gap-2">
-                {[...marqueeItems, ...marqueeItems].map((item, index) => (
-                  <span key={`${item}-${index}`} className="chip">
-                    <Target className="size-2.5 opacity-60" aria-hidden="true" />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <ul className="flex flex-wrap gap-2">
+              {marqueeItems.map((item) => (
+                <li key={item} className="chip">
+                  <Target className="size-2.5 text-[var(--accent-2)]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>
