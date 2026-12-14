@@ -188,8 +188,10 @@ const lineVertex = /* glsl */ `
   varying vec3 vNormalW;
   varying vec3 vView;
   varying float vRidge;
+  varying float vPhase;
 
   void main() {
+    vPhase = aPhase;
     vec3 base = position;
     float spin = uTime * (0.05 + aPhase * 0.15) + uScroll * 1.6 * (0.25 + aPhase);
     float c = cos(spin);
@@ -222,12 +224,14 @@ const lineFragment = /* glsl */ `
   varying vec3 vNormalW;
   varying vec3 vView;
   varying float vRidge;
+  varying float vPhase;
 
   void main() {
     float facing = clamp(dot(normalize(vNormalW), normalize(vView)), 0.0, 1.0);
-    float a = mix(0.05, 1.0, smoothstep(0.0, 0.75, facing));
-    float hot = smoothstep(0.1, 0.9, vRidge) * 0.35;
-    gl_FragColor = vec4(uColor, (a + hot) * uOpacity);
+    float a = mix(0.04, 1.0, smoothstep(0.0, 0.75, facing));
+    float band = mix(0.3, 1.0, vPhase);
+    float hot = smoothstep(0.1, 0.9, vRidge) * 0.3;
+    gl_FragColor = vec4(uColor, (a + hot) * band * uOpacity);
   }
 `;
 
@@ -385,7 +389,7 @@ function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms })
           ...uniforms,
           uLift: { value: 1.006 },
           uColor: { value: new THREE.Color(colors.line) },
-          uOpacity: { value: 0.55 },
+          uOpacity: { value: 0.72 },
         }}
         transparent
         depthWrite={false}
@@ -461,7 +465,7 @@ function Flow({
     node.rotation.x = THREE.MathUtils.clamp(node.rotation.x, -0.85, 0.85);
 
     node.position.x += (state.pointer.x * 0.16 - node.position.x) * 0.05;
-    node.position.y += (-progress * 0.55 - state.pointer.y * 0.14 - node.position.y) * 0.06;
+    node.position.y += (-progress * 0.4 - state.pointer.y * 0.14 - node.position.y) * 0.06;
     node.scale.setScalar(1 - progress * 0.08);
 
     drag.current.vx *= 0.93;
@@ -499,7 +503,7 @@ export default function HeroOrb() {
   useEffect(() => {
     const onScroll = () => {
       const height = window.innerHeight || 1;
-      scroll.current.target = Math.min(1, Math.max(0, window.scrollY / (height * 0.9)));
+      scroll.current.target = Math.min(1, Math.max(0, window.scrollY / (height * 0.45)));
     };
 
     onScroll();
