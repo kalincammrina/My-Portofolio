@@ -45,9 +45,9 @@ const vertexShader = /* glsl */ `
 
   void main() {
     vec3 p = position;
-    float n = fbm(normalize(p) * 1.9 + vec3(0.0, uTime * 0.16, uTime * 0.05));
-    float ridges = sin((p.x + p.y) * 3.0 + uTime * 0.9) * 0.5 + 0.5;
-    float displacement = (n - 0.5) * uAmp + (ridges - 0.5) * uAmp * 0.22;
+    float n = fbm(normalize(p) * 2.6 + vec3(0.0, uTime * 0.16, uTime * 0.05));
+    float ridges = sin((p.x + p.y) * 3.4 + uTime * 0.9) * 0.5 + 0.5;
+    float displacement = (n - 0.5) * uAmp + (ridges - 0.5) * uAmp * 0.34;
     p += normalize(p) * displacement;
 
     vNoise = n;
@@ -73,14 +73,14 @@ const fragmentShader = /* glsl */ `
     vec3 L = normalize(vec3(0.65, 0.85, 0.55));
 
     float diffuse = clamp(dot(N, L), 0.0, 1.0);
-    float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.6);
-    float spec = pow(clamp(dot(reflect(-L, N), V), 0.0, 1.0), 24.0);
+    float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.2);
+    float spec = pow(clamp(dot(reflect(-L, N), V), 0.0, 1.0), 30.0);
 
     vec3 color = uBase;
-    color += uGlow * diffuse * 0.7;
-    color += uRim * fresnel * 1.35;
-    color += uRim * smoothstep(0.6, 0.85, vNoise) * 0.35;
-    color += vec3(1.0) * spec * 0.55;
+    color += uGlow * diffuse * (0.4 + 0.6 * smoothstep(0.25, 0.8, vNoise));
+    color += uRim * fresnel * 0.8;
+    color += uRim * smoothstep(0.66, 0.9, vNoise) * 0.22;
+    color += vec3(1.0) * spec * 0.6;
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -92,7 +92,7 @@ function Orb({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState> }
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uAmp: { value: 0.34 },
+      uAmp: { value: 0.46 },
       uBase: { value: new THREE.Color(colors.base) },
       uGlow: { value: new THREE.Color(colors.glow) },
       uRim: { value: new THREE.Color(colors.rim) },
@@ -122,7 +122,7 @@ function Orb({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState> }
 
   useFrame((state, delta) => {
     uniforms.uTime.value += delta;
-    uniforms.uAmp.value = 0.32 + Math.sin(state.clock.elapsedTime * 0.6) * 0.05;
+    uniforms.uAmp.value = 0.44 + Math.sin(state.clock.elapsedTime * 0.6) * 0.06;
 
     const node = group.current;
     if (!node) return;
@@ -143,11 +143,6 @@ function Orb({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState> }
         <primitive object={material} attach="material" />
       </mesh>
 
-      <mesh scale={1.01}>
-        <icosahedronGeometry args={[1.72, 2]} />
-        <meshBasicMaterial color={colors.rim} wireframe transparent opacity={0.07} depthWrite={false} />
-      </mesh>
-
       <OrbitRings color={colors.rim} accent={colors.glow} />
     </group>
   );
@@ -158,9 +153,9 @@ function OrbitRings({ color, accent }: { color: string; accent: string }) {
 
   const nodes = useMemo(
     () => [
-      { radius: 2.45, angle: 0.6, size: 0.06 },
-      { radius: 2.45, angle: 3.4, size: 0.045 },
-      { radius: 2.85, angle: 1.9, size: 0.05 },
+      { radius: 2.15, angle: 0.6, size: 0.06 },
+      { radius: 2.15, angle: 3.4, size: 0.045 },
+      { radius: 2.5, angle: 1.9, size: 0.05 },
     ],
     [],
   );
@@ -171,7 +166,7 @@ function OrbitRings({ color, accent }: { color: string; accent: string }) {
 
   return (
     <group ref={group} rotation={[0.35, 0, 0.18]}>
-      {[2.5, 2.85, 3.2].map((radius, index) => (
+      {[2.15, 2.45, 2.75].map((radius, index) => (
         <mesh key={radius} rotation={[index * 0.42, index * 0.3, 0]}>
           <torusGeometry args={[radius, 0.0045, 4, 240]} />
           <meshBasicMaterial color={color} transparent opacity={0.5 - index * 0.12} />
@@ -219,7 +214,7 @@ function Dust({ color }: { color: string }) {
     <points geometry={geometry}>
       <pointsMaterial
         color={color}
-        size={0.045}
+        size={0.05}
         sizeAttenuation
         transparent
         opacity={0.7}
@@ -273,7 +268,7 @@ export default function HeroOrb() {
     >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0, 8], fov: 42 }}
+        camera={{ position: [0, 0, 8.5], fov: 40 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <Orb colors={colors} drag={drag} />
