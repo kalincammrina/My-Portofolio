@@ -165,7 +165,7 @@ export default function Core() {
                 className="absolute inset-0 overflow-hidden rounded-[1.5rem] border backdrop-blur-xl"
                 style={{
                   borderColor: "var(--border)",
-                  background: "color-mix(in oklab, var(--bg-2) 62%, transparent)",
+                  background: "color-mix(in oklab, var(--bg-2) 82%, transparent)",
                 }}
               >
                 <CoreCanvas mode={mode.id} />
