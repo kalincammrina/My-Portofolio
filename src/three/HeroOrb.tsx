@@ -4,36 +4,257 @@ import * as THREE from "three";
 import { useTheme } from "../lib/theme";
 
 type DragState = { vx: number; vy: number };
+type ScrollState = { target: number; value: number };
 
-type OrbColors = {
-  dot: string;
-  accent: string;
-  grid: string;
-  arc: string;
+type VeilColors = {
+  edge: string;
+  deep: string;
+  line: string;
+  spark: string;
 };
 
-const RADIUS = 1.8;
+/* ------------------------------------------------------------------ */
+/* shared GLSL                                                         */
+/* ------------------------------------------------------------------ */
 
-const dotVertex = /* glsl */ `
-  attribute float aSize;
+const NOISE = /* glsl */ `
+  vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 permute(vec4 x) { return mod289(((x * 34.0) + 10.0) * x); }
+  vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+  float snoise(vec3 v) {
+    const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+
+    vec3 i = floor(v + dot(v, C.yyy));
+    vec3 x0 = v - i + dot(i, C.xxx);
+
+    vec3 g = step(x0.yzx, x0.xyz);
+    vec3 l = 1.0 - g;
+    vec3 i1 = min(g.xyz, l.zxy);
+    vec3 i2 = max(g.xyz, l.zxy);
+
+    vec3 x1 = x0 - i1 + C.xxx;
+    vec3 x2 = x0 - i2 + C.yyy;
+    vec3 x3 = x0 - D.yyy;
+
+    i = mod289(i);
+    vec4 p = permute(permute(permute(
+        i.z + vec4(0.0, i1.z, i2.z, 1.0))
+      + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+      + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+
+    float n_ = 0.142857142857;
+    vec3 ns = n_ * D.wyz - D.xzx;
+
+    vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+
+    vec4 x_ = floor(j * ns.z);
+    vec4 y_ = floor(j - 7.0 * x_);
+
+    vec4 x = x_ * ns.x + ns.yyyy;
+    vec4 y = y_ * ns.x + ns.yyyy;
+    vec4 h = 1.0 - abs(x) - abs(y);
+
+    vec4 b0 = vec4(x.xy, y.xy);
+    vec4 b1 = vec4(x.zw, y.zw);
+
+    vec4 s0 = floor(b0) * 2.0 + 1.0;
+    vec4 s1 = floor(b1) * 2.0 + 1.0;
+    vec4 sh = -step(h, vec4(0.0));
+
+    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+
+    vec3 p0 = vec3(a0.xy, h.x);
+    vec3 p1 = vec3(a0.zw, h.y);
+    vec3 p2 = vec3(a1.xy, h.z);
+    vec3 p3 = vec3(a1.zw, h.w);
+
+    vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+    p0 *= norm.x;
+    p1 *= norm.y;
+    p2 *= norm.z;
+    p3 *= norm.w;
+
+    vec4 m = max(0.5 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+    m = m * m;
+    return 105.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+  }
+`;
+
+/**
+ * The shape itself: a soft blob that flows on its own and opens up as the
+ * page scrolls (uScroll 0 -> 1). Every layer (surface, lines, sparks) uses
+ * this one function, so the lines always sit on the surface.
+ */
+const FLOW = /* glsl */ `
   uniform float uTime;
+  uniform float uScroll;
+  uniform float uEnergy;
+  uniform float uLift;
+
+  ${NOISE}
+
+  vec3 flowField(vec3 p, out float ridge) {
+    vec3 n = normalize(p);
+    float t = uTime * 0.26;
+    float s = uScroll;
+
+    float f1 = snoise(n * (1.45 + s * 1.8) + vec3(0.0, t * 0.9, -t * 0.55));
+    float f2 = snoise(n * (3.3 + s * 2.9) + vec3(t * 0.6, -t * 0.8, t * 0.35));
+    float f3 = snoise(n * (6.6 + s * 3.0) + vec3(-t * 1.2, t * 1.0, t * 0.3));
+
+    ridge = f1;
+    float r = f1 * 0.58 + f2 * 0.29 + f3 * 0.13;
+
+    float radius = mix(1.24, 1.58, smoothstep(0.0, 1.0, s));
+    float amp = mix(0.18, 0.46, s) + uEnergy * 0.22;
+
+    vec3 q = n * radius;
+    q.x *= mix(1.02, 1.30, s);
+    q.y *= mix(1.00, 0.80, s);
+
+    float twist = s * 1.15 * q.y;
+    float c = cos(twist);
+    float sn = sin(twist);
+    q.xz = mat2(c, -sn, sn, c) * q.xz;
+
+    return q * (1.0 + r * amp) * uLift;
+  }
+
+  void face(vec3 pos, out vec3 worldNormal, out vec3 viewDir) {
+    vec4 world = modelMatrix * vec4(pos, 1.0);
+    worldNormal = normalize(mat3(modelMatrix) * normalize(pos));
+    viewDir = normalize(cameraPosition - world.xyz);
+  }
+`;
+
+/* ------------------------------------------------------------------ */
+/* shaders                                                             */
+/* ------------------------------------------------------------------ */
+
+const veilVertex = /* glsl */ `
+  ${FLOW}
+
+  varying vec3 vNormalW;
+  varying vec3 vView;
+  varying float vRidge;
+
+  void main() {
+    float ridge;
+    vec3 pos = flowField(position, ridge);
+    vRidge = ridge;
+
+    vec3 nW;
+    vec3 vD;
+    face(pos, nW, vD);
+    vNormalW = nW;
+    vView = vD;
+
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const veilFragment = /* glsl */ `
+  uniform vec3 uEdge;
+  uniform vec3 uDeep;
+  uniform float uAlpha;
+
+  varying vec3 vNormalW;
+  varying vec3 vView;
+  varying float vRidge;
+
+  void main() {
+    float facing = clamp(dot(normalize(vNormalW), normalize(vView)), 0.0, 1.0);
+    float rim = pow(1.0 - facing, 2.6);
+    float body = mix(0.035, 0.6, rim);
+    float tone = clamp(rim * 1.1 + vRidge * 0.22, 0.0, 1.0);
+    vec3 color = mix(uDeep, uEdge, tone);
+    gl_FragColor = vec4(color, body * uAlpha);
+  }
+`;
+
+const lineVertex = /* glsl */ `
+  ${FLOW}
+
+  attribute float aPhase;
+
+  varying vec3 vNormalW;
+  varying vec3 vView;
+  varying float vRidge;
+
+  void main() {
+    vec3 base = position;
+    float spin = uTime * (0.05 + aPhase * 0.15) + uScroll * 1.6 * (0.25 + aPhase);
+    float c = cos(spin);
+    float s = sin(spin);
+    base.xz = mat2(c, -s, s, c) * base.xz;
+
+    float ridge;
+    vec3 pos = flowField(base, ridge);
+    vRidge = ridge;
+
+    vec3 nW;
+    vec3 vD;
+    face(pos, nW, vD);
+    vNormalW = nW;
+    vView = vD;
+
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const lineFragment = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+
+  varying vec3 vNormalW;
+  varying vec3 vView;
+  varying float vRidge;
+
+  void main() {
+    float facing = clamp(dot(normalize(vNormalW), normalize(vView)), 0.0, 1.0);
+    float a = mix(0.05, 1.0, smoothstep(0.0, 0.75, facing));
+    float hot = smoothstep(0.1, 0.9, vRidge) * 0.35;
+    gl_FragColor = vec4(uColor, (a + hot) * uOpacity);
+  }
+`;
+
+const sparkVertex = /* glsl */ `
+  ${FLOW}
+
+  attribute float aSize;
+  attribute float aPhase;
+
   uniform float uPixelRatio;
-  uniform float uAmp;
 
   varying float vFacing;
 
   void main() {
-    vec3 p = normalize(position) * (length(position) + sin(position.y * 5.0 + uTime * 1.1) * uAmp);
-    vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * viewPosition;
-    gl_PointSize = aSize * uPixelRatio * (15.0 / -viewPosition.z);
+    vec3 base = position;
+    float spin = uTime * (0.06 + aPhase * 0.2) + uScroll * 1.9 * (0.2 + aPhase);
+    float c = cos(spin);
+    float s = sin(spin);
+    base.xz = mat2(c, -s, s, c) * base.xz;
 
-    vec3 n = normalize(mat3(modelViewMatrix) * normalize(position));
-    vFacing = clamp(n.z * 0.5 + 0.5, 0.0, 1.0);
+    float ridge;
+    vec3 pos = flowField(base, ridge);
+
+    vec3 nW;
+    vec3 vD;
+    face(pos, nW, vD);
+
+    vec4 viewPosition = modelViewMatrix * vec4(pos, 1.0);
+    gl_Position = projectionMatrix * viewPosition;
+    gl_PointSize = aSize * uPixelRatio * (13.0 / max(0.001, -viewPosition.z));
+
+    vFacing = clamp(dot(normalize(nW), normalize(vD)), 0.0, 1.0);
   }
 `;
 
-const dotFragment = /* glsl */ `
+const sparkFragment = /* glsl */ `
   uniform vec3 uColor;
 
   varying float vFacing;
@@ -42,57 +263,141 @@ const dotFragment = /* glsl */ `
     vec2 uv = gl_PointCoord - 0.5;
     float d = length(uv);
     if (d > 0.5) discard;
-    float alpha = smoothstep(0.5, 0.2, d);
-    float fade = mix(0.3, 1.0, smoothstep(0.0, 0.55, vFacing));
-    gl_FragColor = vec4(uColor, alpha * fade);
+    float alpha = smoothstep(0.5, 0.15, d);
+    float fade = mix(0.08, 1.0, smoothstep(0.0, 0.7, vFacing));
+    gl_FragColor = vec4(uColor, alpha * fade * 0.9);
   }
 `;
 
-function useDotGeometry(count: number, spread: number) {
+/* ------------------------------------------------------------------ */
+/* geometry helpers                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Latitude lines on a unit sphere; they spin at different speeds. */
+function useLineGeometry(rings: number, steps: number) {
+  return useMemo(() => {
+    const positions: number[] = [];
+    const phases: number[] = [];
+
+    for (let r = 0; r < rings; r += 1) {
+      const v = (r + 0.5) / rings;
+      const phi = (v - 0.5) * Math.PI * 0.92;
+      const radius = Math.cos(phi);
+      const y = Math.sin(phi);
+      const phase = (r * 0.371) % 1;
+
+      for (let i = 0; i < steps; i += 1) {
+        const a0 = (i / steps) * Math.PI * 2;
+        const a1 = ((i + 1) / steps) * Math.PI * 2;
+        positions.push(Math.cos(a0) * radius, y, Math.sin(a0) * radius);
+        positions.push(Math.cos(a1) * radius, y, Math.sin(a1) * radius);
+        phases.push(phase, phase);
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute("aPhase", new THREE.Float32BufferAttribute(phases, 1));
+    return geometry;
+  }, [rings, steps]);
+}
+
+function useSparkGeometry(count: number) {
   return useMemo(() => {
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
+    const phases = new Float32Array(count);
     const golden = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < count; i += 1) {
       const y = 1 - (i / (count - 1)) * 2;
       const ring = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = golden * i;
-      const radius = RADIUS * (1 + (Math.random() - 0.5) * spread);
-      positions[i * 3] = Math.cos(theta) * ring * radius;
-      positions[i * 3 + 1] = y * radius;
-      positions[i * 3 + 2] = Math.sin(theta) * ring * radius;
-      sizes[i] = 0.8 + Math.random() * 1.1;
+      positions[i * 3] = Math.cos(theta) * ring;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = Math.sin(theta) * ring;
+      sizes[i] = 0.7 + Math.random() * 1.2;
+      phases[i] = Math.random();
     }
 
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
     return geometry;
-  }, [count, spread]);
+  }, [count]);
 }
 
-function DotGlobe({ colors, count }: { colors: OrbColors; count: number }) {
-  const material = useRef<THREE.ShaderMaterial>(null);
-  const geometry = useDotGeometry(count, 0.012);
+/* ------------------------------------------------------------------ */
+/* layers                                                              */
+/* ------------------------------------------------------------------ */
 
+type Uniforms = {
+  uTime: { value: number };
+  uScroll: { value: number };
+  uEnergy: { value: number };
+  uPixelRatio: { value: number };
+};
+
+function Veil({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
+  const geometry = useMemo(() => new THREE.IcosahedronGeometry(1, 20), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
-  useFrame((state) => {
-    if (material.current) material.current.uniforms.uTime.value = state.clock.elapsedTime;
-  });
+  return (
+    <mesh geometry={geometry} renderOrder={1}>
+      <shaderMaterial
+        vertexShader={veilVertex}
+        fragmentShader={veilFragment}
+        uniforms={{
+          ...uniforms,
+          uLift: { value: 1 },
+          uEdge: { value: new THREE.Color(colors.edge) },
+          uDeep: { value: new THREE.Color(colors.deep) },
+          uAlpha: { value: 0.95 },
+        }}
+        transparent
+        depthWrite={false}
+        side={THREE.DoubleSide}
+      />
+    </mesh>
+  );
+}
+
+function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
+  const geometry = useLineGeometry(34, 150);
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
-    <points geometry={geometry}>
+    <lineSegments geometry={geometry} renderOrder={2}>
       <shaderMaterial
-        ref={material}
-        vertexShader={dotVertex}
-        fragmentShader={dotFragment}
+        vertexShader={lineVertex}
+        fragmentShader={lineFragment}
         uniforms={{
-          uTime: { value: 0 },
-          uPixelRatio: { value: 1 },
-          uAmp: { value: 0.02 },
-          uColor: { value: new THREE.Color(colors.dot) },
+          ...uniforms,
+          uLift: { value: 1.006 },
+          uColor: { value: new THREE.Color(colors.line) },
+          uOpacity: { value: 0.5 },
+        }}
+        transparent
+        depthWrite={false}
+      />
+    </lineSegments>
+  );
+}
+
+function Sparks({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
+  const geometry = useSparkGeometry(1500);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
+  return (
+    <points geometry={geometry} renderOrder={3}>
+      <shaderMaterial
+        vertexShader={sparkVertex}
+        fragmentShader={sparkFragment}
+        uniforms={{
+          ...uniforms,
+          uLift: { value: 1.02 },
+          uColor: { value: new THREE.Color(colors.spark) },
         }}
         transparent
         depthWrite={false}
@@ -101,164 +406,64 @@ function DotGlobe({ colors, count }: { colors: OrbColors; count: number }) {
   );
 }
 
-function Grid({ color }: { color: string }) {
-  const geometry = useMemo(() => {
-    const segments: number[] = [];
-    const steps = 72;
+/* ------------------------------------------------------------------ */
+/* scene                                                              */
+/* ------------------------------------------------------------------ */
 
-    const push = (a: THREE.Vector3, b: THREE.Vector3) => {
-      segments.push(a.x, a.y, a.z, b.x, b.y, b.z);
-    };
-
-    for (let lat = -60; lat <= 60; lat += 30) {
-      const phi = (lat * Math.PI) / 180;
-      const ringRadius = Math.cos(phi) * RADIUS;
-      const y = Math.sin(phi) * RADIUS;
-      for (let i = 0; i < steps; i += 1) {
-        const a = (i / steps) * Math.PI * 2;
-        const b = ((i + 1) / steps) * Math.PI * 2;
-        push(
-          new THREE.Vector3(Math.cos(a) * ringRadius, y, Math.sin(a) * ringRadius),
-          new THREE.Vector3(Math.cos(b) * ringRadius, y, Math.sin(b) * ringRadius),
-        );
-      }
-    }
-
-    for (let lon = 0; lon < 360; lon += 30) {
-      const angle = (lon * Math.PI) / 180;
-      for (let i = 0; i < steps; i += 1) {
-        const a = (i / steps) * Math.PI * 2;
-        const b = ((i + 1) / steps) * Math.PI * 2;
-        push(
-          new THREE.Vector3(
-            Math.cos(a) * Math.cos(angle) * RADIUS,
-            Math.sin(a) * RADIUS,
-            Math.cos(a) * Math.sin(angle) * RADIUS,
-          ),
-          new THREE.Vector3(
-            Math.cos(b) * Math.cos(angle) * RADIUS,
-            Math.sin(b) * RADIUS,
-            Math.cos(b) * Math.sin(angle) * RADIUS,
-          ),
-        );
-      }
-    }
-
-    const buffer = new THREE.BufferGeometry();
-    buffer.setAttribute("position", new THREE.Float32BufferAttribute(segments, 3));
-    return buffer;
-  }, []);
-
-  useEffect(() => () => geometry.dispose(), [geometry]);
-
-  return (
-    <lineSegments geometry={geometry}>
-      <lineBasicMaterial color={color} transparent opacity={0.22} depthWrite={false} />
-    </lineSegments>
-  );
-}
-
-function Arcs({ color, base }: { color: string; base: string }) {
-  const geometry = useMemo(() => {
-    const positions: number[] = [];
-    const colorsOut: number[] = [];
-    const bright = new THREE.Color(color);
-    const dim = new THREE.Color(base);
-    const segments = 42;
-    const arcs = 9;
-
-    for (let i = 0; i < arcs; i += 1) {
-      const a = new THREE.Vector3().randomDirection();
-      const b = new THREE.Vector3().randomDirection();
-      const lift = 1 + 0.22 + a.distanceTo(b) * 0.12;
-      const curve = new THREE.QuadraticBezierCurve3(
-        a.clone().multiplyScalar(RADIUS),
-        a.clone().add(b).normalize().multiplyScalar(RADIUS * lift),
-        b.clone().multiplyScalar(RADIUS),
-      );
-      const points = curve.getPoints(segments);
-
-      for (let j = 0; j < points.length - 1; j += 1) {
-        positions.push(points[j].x, points[j].y, points[j].z);
-        positions.push(points[j + 1].x, points[j + 1].y, points[j + 1].z);
-
-        [j, j + 1].forEach((k) => {
-          const t = Math.abs(k / segments - 0.5) * 2;
-          const c = dim.clone().lerp(bright, 1 - t * t);
-          colorsOut.push(c.r, c.g, c.b);
-        });
-      }
-    }
-
-    const buffer = new THREE.BufferGeometry();
-    buffer.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    buffer.setAttribute("color", new THREE.Float32BufferAttribute(colorsOut, 3));
-    return buffer;
-  }, [color, base]);
-
-  useEffect(() => () => geometry.dispose(), [geometry]);
-
-  return (
-    <lineSegments geometry={geometry}>
-      <lineBasicMaterial vertexColors transparent opacity={0.85} depthWrite={false} />
-    </lineSegments>
-  );
-}
-
-function Swift({ color }: { color: string }) {
-  const ref = useRef<THREE.Mesh>(null);
-
-  useFrame((state) => {
-    const t = state.clock.elapsedTime * 0.4;
-    if (ref.current) {
-      const r = RADIUS * 1.34;
-      ref.current.position.set(Math.cos(t) * r, Math.sin(t * 1.6) * r * 0.32, Math.sin(t) * r);
-    }
-  });
-
-  return (
-    <mesh ref={ref}>
-      <octahedronGeometry args={[0.055, 0]} />
-      <meshBasicMaterial color={color} />
-    </mesh>
-  );
-}
-
-function Globe({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState> }) {
+function Flow({
+  colors,
+  drag,
+  scroll,
+}: {
+  colors: VeilColors;
+  drag: RefObject<DragState>;
+  scroll: RefObject<ScrollState>;
+}) {
   const group = useRef<THREE.Group>(null);
+
+  const uniforms = useMemo<Uniforms>(
+    () => ({
+      uTime: { value: 0 },
+      uScroll: { value: 0 },
+      uEnergy: { value: 0 },
+      uPixelRatio: { value: 1 },
+    }),
+    [],
+  );
 
   useFrame((state, delta) => {
     const node = group.current;
+    const step = Math.min(1, delta * 4);
+
+    scroll.current.value += (scroll.current.target - scroll.current.value) * step;
+    const progress = scroll.current.value;
+
+    const energy = Math.min(1, (Math.abs(drag.current.vx) + Math.abs(drag.current.vy)) * 6);
+
+    uniforms.uTime.value = state.clock.elapsedTime;
+    uniforms.uScroll.value = progress;
+    uniforms.uEnergy.value = energy;
+    uniforms.uPixelRatio.value = state.gl.getPixelRatio();
+
     if (!node) return;
 
-    node.rotation.y += delta * 0.16 + drag.current.vy;
+    node.rotation.y += delta * (0.12 + progress * 0.45) + drag.current.vy;
     node.rotation.x += drag.current.vx;
-    node.rotation.x = THREE.MathUtils.clamp(node.rotation.x, -0.8, 0.8);
+    node.rotation.x = THREE.MathUtils.clamp(node.rotation.x, -0.85, 0.85);
 
-    const targetY = state.pointer.x * 0.3;
-    const targetX = -state.pointer.y * 0.22;
-    node.rotation.y += (targetY - 0) * 0.0012;
-    node.rotation.x += (targetX - 0) * 0.0012;
+    node.position.x += (state.pointer.x * 0.16 - node.position.x) * 0.05;
+    node.position.y += (-progress * 0.55 - state.pointer.y * 0.14 - node.position.y) * 0.06;
+    node.scale.setScalar(1 - progress * 0.08);
 
-    drag.current.vx *= 0.94;
-    drag.current.vy *= 0.94;
+    drag.current.vx *= 0.93;
+    drag.current.vy *= 0.93;
   });
 
   return (
-    <group ref={group} rotation={[0.28, -0.5, 0.1]}>
-      <Grid color={colors.grid} />
-      <DotGlobe colors={colors} count={2800} />
-      <Arcs color={colors.arc} base={colors.grid} />
-      <Swift color={colors.accent} />
-
-      <mesh rotation={[Math.PI / 2.15, 0, 0.5]}>
-        <torusGeometry args={[RADIUS * 1.42, 0.006, 6, 320]} />
-        <meshBasicMaterial color={colors.accent} transparent opacity={0.5} />
-      </mesh>
-      <mesh rotation={[Math.PI / 1.7, 0.4, 0]}>
-        <torusGeometry args={[RADIUS * 1.62, 0.004, 6, 320]} />
-        <meshBasicMaterial color={colors.accent} transparent opacity={0.26} />
-      </mesh>
+    <group ref={group} rotation={[0.2, -0.4, 0.06]}>
+      <Veil colors={colors} uniforms={uniforms} />
+      <Lines colors={colors} uniforms={uniforms} />
+      <Sparks colors={colors} uniforms={uniforms} />
     </group>
   );
 }
@@ -267,19 +472,35 @@ export default function HeroOrb() {
   const { mode } = useTheme();
   const dark = mode === "dark";
 
-  const colors = useMemo<OrbColors>(
+  const colors = useMemo<VeilColors>(
     () => ({
-      dot: dark ? "#f4f8ff" : "#0a1a3d",
-      accent: dark ? "#D4FF24" : "#2a5ee8",
-      grid: dark ? "#2f4f88" : "#8fa6c8",
-      arc: dark ? "#D4FF24" : "#2a5ee8",
+      edge: dark ? "#D4FF24" : "#2a5ee8",
+      deep: dark ? "#2b3fb0" : "#9dc0ff",
+      line: dark ? "#D4FF24" : "#2a5ee8",
+      spark: dark ? "#f4f8ff" : "#0a1a3d",
     }),
     [dark],
   );
 
   const drag = useRef<DragState>({ vx: 0, vy: 0 });
+  const scroll = useRef<ScrollState>({ target: 0, value: 0 });
   const dragging = useRef(false);
   const last = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const onScroll = () => {
+      const height = window.innerHeight || 1;
+      scroll.current.target = Math.min(1, Math.max(0, window.scrollY / (height * 0.9)));
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <div
@@ -310,7 +531,7 @@ export default function HeroOrb() {
         camera={{ position: [0, 0, 8.2], fov: 40 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
-        <Globe colors={colors} drag={drag} />
+        <Flow colors={colors} drag={drag} scroll={scroll} />
       </Canvas>
     </div>
   );

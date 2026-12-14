@@ -135,7 +135,7 @@ export default function Hero() {
 
             <p className="mt-2 flex items-center justify-center gap-2 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-[var(--muted)]">
               <Move3d className="size-3 text-[var(--accent-2)]" aria-hidden="true" />
-              Drag the globe · move the pointer
+              Drag to swirl · scroll to evolve
             </p>
           </motion.div>
         </div>
