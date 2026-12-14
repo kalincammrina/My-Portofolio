@@ -9,7 +9,7 @@ const fadeUp = {
 };
 
 const profileRows = [
-  { label: "studying", value: "B.E. Computer Science · 3rd year" },
+  { label: "studying", value: "B.E. CSE · 3rd year" },
   { label: "honours", value: "Cloud Computing" },
   { label: "stack", value: "JavaScript · Python · Java" },
   { label: "inbox", value: person.email },
