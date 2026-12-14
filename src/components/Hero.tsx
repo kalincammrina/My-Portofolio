@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, Github, Linkedin, MapPin, MousePointer2 } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, MapPin, Move3d } from "lucide-react";
 import { metrics, person } from "../data/portfolio";
+import HeroOrb from "../three/HeroOrb";
 import TypingText from "./TypingText";
 
 const fadeUp = {
@@ -8,36 +9,15 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 };
 
-const profileRows = [
-  { label: "studying", value: "B.E. CSE · 3rd year" },
-  { label: "honours", value: "Cloud Computing" },
-  { label: "stack", value: "JavaScript · Python · Java" },
-  { label: "inbox", value: person.email },
-];
-
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-28 md:pb-28 md:pt-32"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 md:pb-20 md:pt-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{
-          background:
-            "linear-gradient(90deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 74%, transparent) 32%, transparent 60%)",
-        }}
-      />
-
-      <div className="shell relative z-10 w-full">
-        <motion.div
-          initial="hidden"
-          animate="show"
-          transition={{ staggerChildren: 0.08 }}
-          className="grid gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:items-end"
-        >
-          <div>
+      <div className="shell relative w-full">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-10">
+          <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -67,7 +47,7 @@ export default function Hero() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-display text-[clamp(3.1rem,10.5vw,7rem)] font-semibold uppercase leading-[0.84] tracking-[-0.05em]"
+              className="mt-4 font-display text-[clamp(3.1rem,10.5vw,6.6rem)] font-semibold uppercase leading-[0.84] tracking-[-0.05em]"
             >
               <span className="block text-[var(--text)]">P Kalin</span>
               <span className="text-outline block">Cammrina</span>
@@ -76,7 +56,7 @@ export default function Hero() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 max-w-lg text-[0.95rem] leading-relaxed text-[var(--muted)]"
+              className="mt-8 max-w-xl text-[0.95rem] leading-relaxed text-[var(--muted)]"
             >
               {person.intro}
             </motion.p>
@@ -141,53 +121,40 @@ export default function Hero() {
                 ))}
               </span>
             </motion.div>
-          </div>
+          </motion.div>
 
-          <motion.aside
-            variants={fadeUp}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-[21rem] sm:max-w-[26rem] lg:max-w-[34rem]"
           >
-            <div className="card p-5 sm:p-6">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-[var(--muted)]">
-                  Live profile
-                </span>
-                <span className="flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[var(--accent-2)]">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent-2)] opacity-70" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-[var(--accent-2)]" />
-                  </span>
-                  WebGL
-                </span>
-              </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[14%] rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgb(var(--glow) / 0.22), color-mix(in oklab, var(--accent-2) 12%, transparent) 48%, transparent 72%)",
+                filter: "blur(26px)",
+              }}
+            />
 
-              <dl className="mt-4 divide-y divide-[var(--border)]">
-                {profileRows.map((row) => (
-                  <div key={row.label} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-3 py-2.5">
-                    <dt className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-[var(--muted)]">
-                      {row.label}
-                    </dt>
-                    <dd className="truncate text-[0.82rem] leading-snug text-[var(--text)]">
-                      {row.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-[var(--muted)]">
-                <MousePointer2 className="size-3 shrink-0 text-[var(--accent-2)]" aria-hidden="true" />
-                Move the pointer — the field tilts
-              </p>
+            <div className="relative aspect-square w-full">
+              <HeroOrb />
             </div>
-          </motion.aside>
-        </motion.div>
+
+            <p className="mt-2 flex items-center justify-center gap-2 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-[var(--muted)]">
+              <Move3d className="size-3 text-[var(--accent-2)]" aria-hidden="true" />
+              Drag the core · move the pointer
+            </p>
+          </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="mt-12 flex flex-col gap-6 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-end sm:justify-between"
+          className="mt-10 flex flex-col gap-6 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-end sm:justify-between"
         >
           <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 sm:gap-x-12">
             {metrics.map((metric) => (
@@ -205,8 +172,8 @@ export default function Hero() {
             ))}
           </dl>
 
-          <p className="max-w-[17rem] font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.14em] text-[var(--muted)]">
-            Scroll — the field folds from sphere to helix, wave and galaxy.
+          <p className="max-w-[19rem] font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.14em] text-[var(--muted)]">
+            Third-year CSE student · cloud, mobile and security · Trivandrum, India
           </p>
         </motion.div>
       </div>

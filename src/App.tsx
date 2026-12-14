@@ -1,6 +1,5 @@
 import About from "./components/About";
 import Contact from "./components/Contact";
-import Core from "./components/Core";
 import Credentials from "./components/Credentials";
 import Dock from "./components/Dock";
 import Experience from "./components/Experience";
@@ -9,7 +8,6 @@ import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
-import BackgroundScene from "./three/BackgroundScene";
 
 export default function App() {
   return (
@@ -21,14 +19,12 @@ export default function App() {
         Skip to content
       </a>
 
-      <BackgroundScene />
       <Nav />
 
-      <main id="main" tabIndex={-1} className="relative z-10">
+      <main id="main" tabIndex={-1} className="relative">
         <Hero />
         <About />
         <Skills />
-        <Core />
         <Experience />
         <Projects />
         <Credentials />

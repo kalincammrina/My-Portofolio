@@ -6,7 +6,6 @@ import { person } from "../data/portfolio";
 const links = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "core", label: "Core" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "credentials", label: "Credentials" },
