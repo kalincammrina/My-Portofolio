@@ -129,16 +129,6 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-[22rem] sm:max-w-[28rem] lg:max-w-[36rem]"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[14%] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle, rgb(var(--glow) / 0.16), color-mix(in oklab, var(--accent-2) 8%, transparent) 46%, transparent 68%)",
-                filter: "blur(18px)",
-              }}
-            />
-
             <div className="relative aspect-square w-full">
               <HeroOrb />
             </div>
