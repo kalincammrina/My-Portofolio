@@ -109,7 +109,7 @@ const FLOW = /* glsl */ `
     ridge = f1;
     float r = f1 * 0.58 + f2 * 0.29 + f3 * 0.13;
 
-    float radius = mix(1.24, 1.58, smoothstep(0.0, 1.0, s));
+    float radius = mix(1.5, 1.88, smoothstep(0.0, 1.0, s));
     float amp = mix(0.18, 0.46, s) + uEnergy * 0.22;
 
     vec3 q = n * radius;
@@ -167,10 +167,14 @@ const veilFragment = /* glsl */ `
   varying float vRidge;
 
   void main() {
-    float facing = clamp(dot(normalize(vNormalW), normalize(vView)), 0.0, 1.0);
-    float rim = pow(1.0 - facing, 2.6);
-    float body = mix(0.035, 0.6, rim);
-    float tone = clamp(rim * 1.1 + vRidge * 0.22, 0.0, 1.0);
+    float raw = dot(normalize(vNormalW), normalize(vView));
+    float facing = abs(raw);
+    float rim = pow(1.0 - facing, 2.4);
+
+    float body = mix(0.02, 0.42, rim);
+    if (raw < 0.0) body *= 0.5;
+
+    float tone = clamp(rim * 1.15 + vRidge * 0.12, 0.0, 1.0);
     vec3 color = mix(uDeep, uEdge, tone);
     gl_FragColor = vec4(color, body * uAlpha);
   }
@@ -364,7 +368,7 @@ function Veil({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) 
 }
 
 function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
-  const geometry = useLineGeometry(34, 150);
+  const geometry = useLineGeometry(26, 150);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
@@ -376,7 +380,7 @@ function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms })
           ...uniforms,
           uLift: { value: 1.006 },
           uColor: { value: new THREE.Color(colors.line) },
-          uOpacity: { value: 0.5 },
+          uOpacity: { value: 0.42 },
         }}
         transparent
         depthWrite={false}
@@ -386,7 +390,7 @@ function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms })
 }
 
 function Sparks({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
-  const geometry = useSparkGeometry(1500);
+  const geometry = useSparkGeometry(1100);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
@@ -475,7 +479,7 @@ export default function HeroOrb() {
   const colors = useMemo<VeilColors>(
     () => ({
       edge: dark ? "#D4FF24" : "#2a5ee8",
-      deep: dark ? "#2b3fb0" : "#9dc0ff",
+      deep: dark ? "#1b2a72" : "#bcd4ff",
       line: dark ? "#D4FF24" : "#2a5ee8",
       spark: dark ? "#f4f8ff" : "#0a1a3d",
     }),
