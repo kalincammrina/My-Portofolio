@@ -31,8 +31,8 @@
 
       body {
         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-        font-size: 9.6pt;
-        line-height: 1.4;
+        font-size: 9.3pt;
+        line-height: 1.34;
         color: var(--body);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -46,7 +46,7 @@
       /* header */
       h1 {
         margin: 0;
-        font-size: 21pt;
+        font-size: 20pt;
         line-height: 1.1;
         letter-spacing: -0.01em;
         font-weight: 700;
@@ -81,7 +81,7 @@
 
       /* sections */
       section {
-        margin-top: 16px;
+        margin-top: 13px;
       }
 
       h2 {
@@ -124,7 +124,7 @@
 
       /* entries */
       .entry + .entry {
-        margin-top: 9px;
+        margin-top: 8px;
       }
 
       .head {
@@ -159,8 +159,14 @@
       }
 
       /* certifications */
+      .certs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px 24px;
+      }
+
       .certs p {
-        margin-bottom: 3px;
+        margin: 0;
       }
 
       .certs .yr {
@@ -182,11 +188,7 @@
         margin-bottom: 6px;
       }
 
-      @media print {
-        body {
-          font-size: 9.6pt;
-        }
-      }
+
     </style>
   </head>
   <body>
