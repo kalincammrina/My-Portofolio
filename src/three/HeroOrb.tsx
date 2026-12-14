@@ -269,7 +269,7 @@ export default function HeroOrb() {
 
   const colors = useMemo<OrbColors>(
     () => ({
-      dot: dark ? "#f4f8ff" : "#16264a",
+      dot: dark ? "#f4f8ff" : "#0a1a3d",
       accent: dark ? "#D4FF24" : "#2a5ee8",
       grid: dark ? "#2f4f88" : "#8fa6c8",
       arc: dark ? "#D4FF24" : "#2a5ee8",
