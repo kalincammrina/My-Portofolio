@@ -135,6 +135,10 @@ function Cloud({ palette }: { palette: Palette }) {
     progress.current += (target - progress.current) * step;
     uniforms.uProgress.value = progress.current;
     uniforms.uTime.value += delta;
+
+    // keep the field loud behind the hero, then let the sections take over
+    const fade = 1 - Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9))) * 0.72;
+    uniforms.uOpacity.value = palette.opacity * fade;
     uniforms.uSize.value = 30 * state.viewport.dpr;
 
     tilt.current.x += (state.pointer.x - tilt.current.x) * step;
