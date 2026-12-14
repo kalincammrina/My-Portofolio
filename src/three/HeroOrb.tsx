@@ -43,7 +43,7 @@ const dotFragment = /* glsl */ `
     float d = length(uv);
     if (d > 0.5) discard;
     float alpha = smoothstep(0.5, 0.2, d);
-    float fade = mix(0.24, 1.0, smoothstep(0.0, 0.55, vFacing));
+    float fade = mix(0.3, 1.0, smoothstep(0.0, 0.55, vFacing));
     gl_FragColor = vec4(uColor, alpha * fade);
   }
 `;
