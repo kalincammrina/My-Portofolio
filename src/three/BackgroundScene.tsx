@@ -203,8 +203,10 @@ function StageHud() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed bottom-5 left-4 z-30 hidden items-end gap-4 md:bottom-7 md:left-7 md:flex">
-      <div className="flex flex-col gap-1.5">
+    <div className="pointer-events-none fixed bottom-4 left-3 z-30 hidden items-center gap-3 rounded-full border border-[var(--border)] px-3.5 py-2 backdrop-blur-md md:bottom-6 md:left-6 md:flex"
+      style={{ background: "color-mix(in oklab, var(--bg) 70%, transparent)" }}
+    >
+      <div className="flex flex-col gap-0.5">
         <span className="font-mono text-[0.55rem] uppercase tracking-[0.22em] text-[var(--muted)]">
           Field form
         </span>
