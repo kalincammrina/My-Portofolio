@@ -26,7 +26,7 @@ const dotVertex = /* glsl */ `
     vec3 p = normalize(position) * (length(position) + sin(position.y * 5.0 + uTime * 1.1) * uAmp);
     vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * viewPosition;
-    gl_PointSize = aSize * uPixelRatio * (16.0 / -viewPosition.z);
+    gl_PointSize = aSize * uPixelRatio * (15.0 / -viewPosition.z);
 
     vec3 n = normalize(mat3(modelViewMatrix) * normalize(position));
     vFacing = clamp(n.z * 0.5 + 0.5, 0.0, 1.0);
@@ -43,7 +43,7 @@ const dotFragment = /* glsl */ `
     float d = length(uv);
     if (d > 0.5) discard;
     float alpha = smoothstep(0.5, 0.2, d);
-    float fade = mix(0.16, 1.0, smoothstep(0.0, 0.55, vFacing));
+    float fade = mix(0.24, 1.0, smoothstep(0.0, 0.55, vFacing));
     gl_FragColor = vec4(uColor, alpha * fade);
   }
 `;
@@ -62,7 +62,7 @@ function useDotGeometry(count: number, spread: number) {
       positions[i * 3] = Math.cos(theta) * ring * radius;
       positions[i * 3 + 1] = y * radius;
       positions[i * 3 + 2] = Math.sin(theta) * ring * radius;
-      sizes[i] = 0.9 + Math.random() * 1.4;
+      sizes[i] = 0.8 + Math.random() * 1.1;
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -247,7 +247,7 @@ function Globe({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState>
   return (
     <group ref={group} rotation={[0.28, -0.5, 0.1]}>
       <Grid color={colors.grid} />
-      <DotGlobe colors={colors} count={1900} />
+      <DotGlobe colors={colors} count={2800} />
       <Arcs color={colors.arc} base={colors.grid} />
       <Swift color={colors.accent} />
 
@@ -269,7 +269,7 @@ export default function HeroOrb() {
 
   const colors = useMemo<OrbColors>(
     () => ({
-      dot: dark ? "#eaf1ff" : "#16264a",
+      dot: dark ? "#f4f8ff" : "#16264a",
       accent: dark ? "#D4FF24" : "#2a5ee8",
       grid: dark ? "#2f4f88" : "#8fa6c8",
       arc: dark ? "#D4FF24" : "#2a5ee8",
