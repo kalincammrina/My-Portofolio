@@ -20,28 +20,30 @@ const dotVertex = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uAmp;
 
-  varying float vDepth;
+  varying float vFacing;
 
   void main() {
     vec3 p = normalize(position) * (length(position) + sin(position.y * 5.0 + uTime * 1.1) * uAmp);
     vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * viewPosition;
-    gl_PointSize = aSize * uPixelRatio * (13.0 / -viewPosition.z);
-    vDepth = -viewPosition.z;
+    gl_PointSize = aSize * uPixelRatio * (16.0 / -viewPosition.z);
+
+    vec3 n = normalize(mat3(modelViewMatrix) * normalize(position));
+    vFacing = clamp(n.z * 0.5 + 0.5, 0.0, 1.0);
   }
 `;
 
 const dotFragment = /* glsl */ `
   uniform vec3 uColor;
 
-  varying float vDepth;
+  varying float vFacing;
 
   void main() {
     vec2 uv = gl_PointCoord - 0.5;
     float d = length(uv);
     if (d > 0.5) discard;
-    float alpha = smoothstep(0.5, 0.22, d);
-    float fade = clamp(2.6 / vDepth, 0.25, 1.0);
+    float alpha = smoothstep(0.5, 0.2, d);
+    float fade = mix(0.16, 1.0, smoothstep(0.0, 0.55, vFacing));
     gl_FragColor = vec4(uColor, alpha * fade);
   }
 `;
@@ -151,7 +153,7 @@ function Grid({ color }: { color: string }) {
 
   return (
     <lineSegments geometry={geometry}>
-      <lineBasicMaterial color={color} transparent opacity={0.16} depthWrite={false} />
+      <lineBasicMaterial color={color} transparent opacity={0.22} depthWrite={false} />
     </lineSegments>
   );
 }
@@ -162,8 +164,8 @@ function Arcs({ color, base }: { color: string; base: string }) {
     const colorsOut: number[] = [];
     const bright = new THREE.Color(color);
     const dim = new THREE.Color(base);
-    const segments = 40;
-    const arcs = 16;
+    const segments = 42;
+    const arcs = 9;
 
     for (let i = 0; i < arcs; i += 1) {
       const a = new THREE.Vector3().randomDirection();
@@ -267,7 +269,7 @@ export default function HeroOrb() {
 
   const colors = useMemo<OrbColors>(
     () => ({
-      dot: dark ? "#dbe7ff" : "#16264a",
+      dot: dark ? "#eaf1ff" : "#16264a",
       accent: dark ? "#D4FF24" : "#2a5ee8",
       grid: dark ? "#2f4f88" : "#8fa6c8",
       arc: dark ? "#D4FF24" : "#2a5ee8",
