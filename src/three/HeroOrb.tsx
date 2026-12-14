@@ -110,7 +110,7 @@ const FLOW = /* glsl */ `
     float r = f1 * 0.58 + f2 * 0.29 + f3 * 0.13;
 
     float radius = mix(1.5, 1.88, smoothstep(0.0, 1.0, s));
-    float amp = mix(0.18, 0.46, s) + uEnergy * 0.22;
+    float amp = mix(0.22, 0.52, s) + uEnergy * 0.22;
 
     vec3 q = n * radius;
     q.x *= mix(1.02, 1.30, s);
@@ -193,8 +193,13 @@ const lineVertex = /* glsl */ `
     vec3 base = position;
     float spin = uTime * (0.05 + aPhase * 0.15) + uScroll * 1.6 * (0.25 + aPhase);
     float c = cos(spin);
-    float s = sin(spin);
-    base.xz = mat2(c, -s, s, c) * base.xz;
+    float sn = sin(spin);
+    base.xz = mat2(c, -sn, sn, c) * base.xz;
+
+    // bend each band off its latitude so the lines flow instead of stacking
+    float wobble = snoise(base * 1.8 + vec3(0.0, uTime * 0.3, uScroll * 1.1));
+    base.y += wobble * (0.2 + uScroll * 0.14);
+    base = normalize(base);
 
     float ridge;
     vec3 pos = flowField(base, ridge);
@@ -344,7 +349,7 @@ type Uniforms = {
 };
 
 function Veil({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
-  const geometry = useMemo(() => new THREE.IcosahedronGeometry(1, 20), []);
+  const geometry = useMemo(() => new THREE.IcosahedronGeometry(1, 24), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
@@ -368,7 +373,7 @@ function Veil({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) 
 }
 
 function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms }) {
-  const geometry = useLineGeometry(26, 150);
+  const geometry = useLineGeometry(20, 160);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
@@ -380,7 +385,7 @@ function Lines({ colors, uniforms }: { colors: VeilColors; uniforms: Uniforms })
           ...uniforms,
           uLift: { value: 1.006 },
           uColor: { value: new THREE.Color(colors.line) },
-          uOpacity: { value: 0.42 },
+          uOpacity: { value: 0.55 },
         }}
         transparent
         depthWrite={false}
