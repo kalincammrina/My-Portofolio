@@ -72,16 +72,18 @@ const fragmentShader = /* glsl */ `
     vec3 V = normalize(vViewPosition);
     vec3 L = normalize(vec3(0.65, 0.85, 0.55));
 
-    float diffuse = clamp(dot(N, L), 0.0, 1.0);
-    float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.2);
-    float spec = pow(clamp(dot(reflect(-L, N), V), 0.0, 1.0), 30.0);
+        float diffuse = clamp(dot(N, L), 0.0, 1.0);
+    float edge = 1.0 - clamp(dot(N, V), 0.0, 1.0);
+    float fresnel = pow(edge, 3.6);
+    float outline = pow(edge, 7.0);
+    float spec = pow(clamp(dot(reflect(-L, N), V), 0.0, 1.0), 34.0);
 
     vec3 color = uBase;
     color += uGlow * diffuse * (0.4 + 0.6 * smoothstep(0.25, 0.8, vNoise));
-    color += uRim * fresnel * 0.8;
-    color += uRim * smoothstep(0.66, 0.9, vNoise) * 0.22;
-    color += vec3(1.0) * spec * 0.6;
-
+    color += uRim * fresnel * (0.5 + 0.35 * vNoise);
+    color += uRim * outline * 0.8;
+    color += uRim * smoothstep(0.68, 0.9, vNoise) * 0.18;
+    color += vec3(1.0) * spec * 0.75;
     gl_FragColor = vec4(color, 1.0);
   }
 `;
