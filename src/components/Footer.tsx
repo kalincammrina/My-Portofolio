@@ -10,7 +10,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {person.fullName}
           </p>
           <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
-            React · TypeScript · Tailwind · Framer Motion
+            React · TypeScript · Tailwind · Three.js
           </p>
           <button
             type="button"

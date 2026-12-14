@@ -26,7 +26,7 @@ export default function Credentials() {
     <section id="credentials" className="section relative">
       <div className="shell">
         <SectionHeader
-          eyebrow="05 — Credentials"
+          eyebrow="06 — Credentials"
           title={
             <>
               Every certificate I hold, <span className="gradient-text">on the record</span>.

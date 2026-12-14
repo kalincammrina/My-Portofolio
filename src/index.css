@@ -198,6 +198,22 @@ html[data-theme="light"] .name-gradient {
   );
 }
 
+/* outlined display line in the hero */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--accent-2) 82%, var(--text));
+}
+
+@media (min-width: 768px) {
+  .text-outline {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+
+html[data-theme="light"] .text-outline {
+  -webkit-text-stroke-color: color-mix(in oklab, var(--accent) 80%, var(--text));
+}
+
 /* ---------- hero orbit ---------- */
 .orbit-halo {
   background: radial-gradient(circle at 50% 50%, rgb(var(--glow) / 0.22), transparent 66%);
