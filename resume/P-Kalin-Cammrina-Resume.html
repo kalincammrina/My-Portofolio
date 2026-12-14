@@ -89,7 +89,6 @@
       /* ---------- sections ---------- */
       section {
         margin-bottom: 7px;
-        break-inside: avoid;
       }
 
       h2 {
@@ -101,6 +100,7 @@
         color: var(--ink);
         border-bottom: 1px solid var(--rule);
         padding-bottom: 2px;
+        break-after: avoid;
       }
 
       p {
@@ -202,7 +202,7 @@
 
       @media print {
         body {
-          font-size: 8.9pt;
+          font-size: 9.2pt;
         }
 
         .sheet {
