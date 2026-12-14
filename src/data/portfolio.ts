@@ -21,7 +21,8 @@ import {
 export const person = {
   name: "P Kalin Cammrina",
   fullName: "P Kalin Cammrina",
-  headline: "Computer Science Engineering Student | Aspiring Full Stack Developer",
+  role: "Cloud & Mobile Systems Engineer",
+  headline: "Cloud & Mobile Systems Engineer",
   location: "Trivandrum, India",
   email: "kalincammrina@gmail.com",
   phone: "+91 9645819045",
@@ -42,7 +43,7 @@ export const person = {
 };
 
 export const metrics = [
-  { label: "CGPA", value: "7.82", suffix: "/ 10" },
+  { label: "CGPA", value: "7.78", suffix: "/ 10" },
   { label: "Internships & traineeships", value: "3" },
   { label: "Certifications", value: "7" },
   { label: "Languages spoken", value: "5" },
@@ -247,7 +248,7 @@ export const education = {
   institution: "KPR Institute of Engineering and Technology",
   period: "2024 — 2028",
   specialisation: "Cloud Computing (Honours)",
-  cgpa: "7.82",
+  cgpa: "7.78",
   cgpaMax: "10",
 };
 
