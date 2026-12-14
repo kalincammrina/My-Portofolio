@@ -1,4 +1,4 @@
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { useTheme } from "../lib/theme";
@@ -70,15 +70,7 @@ function useDotGeometry(count: number, spread: number) {
   }, [count, spread]);
 }
 
-function DotGlobe({
-  colors,
-  count,
-  size,
-}: {
-  colors: OrbColors;
-  count: number;
-  size: number;
-}) {
+function DotGlobe({ colors, count }: { colors: OrbColors; count: number }) {
   const material = useRef<THREE.ShaderMaterial>(null);
   const geometry = useDotGeometry(count, 0.012);
 
@@ -232,7 +224,6 @@ function Swift({ color }: { color: string }) {
 
 function Globe({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState> }) {
   const group = useRef<THREE.Group>(null);
-  const { gl } = useThree();
 
   useFrame((state, delta) => {
     const node = group.current;
@@ -254,7 +245,7 @@ function Globe({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState>
   return (
     <group ref={group} rotation={[0.28, -0.5, 0.1]}>
       <Grid color={colors.grid} />
-      <DotGlobe colors={colors} count={2600} size={1} />
+      <DotGlobe colors={colors} count={2600} />
       <Arcs color={colors.arc} base={colors.grid} />
       <Swift color={colors.accent} />
 
