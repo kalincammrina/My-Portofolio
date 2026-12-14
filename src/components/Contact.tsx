@@ -213,7 +213,7 @@ export default function Contact() {
       <div className="shell relative">
         <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-14">
           <Reveal>
-            <span className="eyebrow">07 — Contact</span>
+            <span className="eyebrow">06 — Contact</span>
             <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.1rem)]">
               Let&apos;s build something <span className="gradient-text">worth shipping</span>.
             </h2>

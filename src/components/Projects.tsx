@@ -96,7 +96,7 @@ export default function Projects() {
       />
       <div className="shell relative">
         <SectionHeader
-          eyebrow="05 — Selected work"
+          eyebrow="04 — Selected work"
           title={
             <>
               Prototypes built to <span className="gradient-text">answer questions</span>.

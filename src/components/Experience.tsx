@@ -8,7 +8,7 @@ export default function Experience() {
     <section id="experience" className="section relative">
       <div className="shell">
         <SectionHeader
-          eyebrow="04 — Experience"
+          eyebrow="03 — Experience"
           title={
             <>
               The internships and <span className="gradient-text">traineeships</span> behind the work.
