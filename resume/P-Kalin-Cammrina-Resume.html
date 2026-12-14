@@ -7,15 +7,17 @@
     <style>
       @page {
         size: A4;
-        margin: 13mm 15mm;
+        margin: 14mm 16mm;
       }
 
       :root {
-        --ink: #0f1216;
-        --body: #33383f;
-        --muted: #7a828c;
-        --rule: #e3e6ea;
-        --accent: #144bb8;
+        --ink: #0b0f14;
+        --body: #2b3138;
+        --muted: #6b7280;
+        --soft: #9aa1aa;
+        --rule: #e5e7eb;
+        --accent: #1d4ed8;
+        --accent-soft: #eff4ff;
       }
 
       * {
@@ -32,39 +34,50 @@
       body {
         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
         font-size: 9.6pt;
-        line-height: 1.4;
+        line-height: 1.45;
         color: var(--body);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
       .sheet {
-        max-width: 180mm;
+        max-width: 178mm;
         margin: 0 auto;
       }
 
+      /* top accent bar */
+      .bar {
+        height: 3px;
+        background: var(--accent);
+        margin: 0 0 14px;
+        border-radius: 2px;
+      }
+
       /* header */
+      header {
+        margin-bottom: 6px;
+      }
+
       h1 {
         margin: 0;
-        font-size: 20pt;
-        line-height: 1.1;
-        letter-spacing: -0.01em;
-        font-weight: 700;
+        font-size: 24pt;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-weight: 800;
         color: var(--ink);
-        text-transform: uppercase;
       }
 
       .role {
-        margin: 4px 0 0;
-        font-size: 10pt;
+        margin: 6px 0 0;
+        font-size: 10.5pt;
         color: var(--accent);
         font-weight: 500;
       }
 
       .contact {
-        margin: 6px 0 0;
-        font-size: 8.8pt;
-        line-height: 1.6;
+        margin: 8px 0 0;
+        font-size: 8.6pt;
+        line-height: 1.5;
         color: var(--muted);
       }
 
@@ -73,15 +86,14 @@
         text-decoration: none;
       }
 
-      .contact i {
-        font-style: normal;
-        color: #c2c7cd;
-        margin: 0 5px;
+      .contact .sep {
+        color: #c4c9d0;
+        margin: 0 6px;
       }
 
       /* sections */
       section {
-        margin-top: 13px;
+        margin-top: 15px;
       }
 
       section.new-page {
@@ -91,12 +103,22 @@
       }
 
       h2 {
-        margin: 0 0 7px;
-        font-size: 7.6pt;
-        font-weight: 600;
-        letter-spacing: 0.16em;
+        margin: 0 0 8px;
+        font-size: 8pt;
+        font-weight: 700;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: var(--muted);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--rule);
       }
 
       p {
@@ -104,18 +126,22 @@
       }
 
       ul {
-        margin: 3px 0 0;
-        padding-left: 12px;
+        margin: 4px 0 0;
+        padding-left: 13px;
       }
 
       li {
-        margin: 0 0 1px;
-        padding-left: 1px;
+        margin: 0 0 2px;
+        padding-left: 2px;
+      }
+
+      li::marker {
+        color: var(--soft);
       }
 
       /* skills */
       .skills p {
-        margin-bottom: 4px;
+        margin-bottom: 3px;
       }
 
       .skills b {
@@ -124,13 +150,13 @@
       }
 
       .skills .sep {
-        color: #c2c7cd;
-        margin: 0 3px;
+        color: #c4c9d0;
+        margin: 0 4px;
       }
 
       /* entries */
       .entry + .entry {
-        margin-top: 8px;
+        margin-top: 9px;
       }
 
       .head {
@@ -156,12 +182,14 @@
         font-size: 8.6pt;
         color: var(--muted);
         white-space: nowrap;
+        font-weight: 500;
       }
 
       .tech {
-        margin-top: 1px;
+        margin-top: 2px;
         font-size: 8.6pt;
         color: var(--muted);
+        font-style: italic;
       }
 
       /* certifications */
@@ -174,32 +202,36 @@
       }
 
       .certs .dot {
-        color: #c2c7cd;
+        color: #c4c9d0;
         margin: 0 5px;
       }
 
+      /* highlights / languages two columns */
       .split {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 0 26px;
+        gap: 0 28px;
       }
 
       .split h2 {
         margin-bottom: 6px;
       }
 
-
+      .split p {
+        line-height: 1.5;
+      }
     </style>
   </head>
   <body>
     <div class="sheet">
+      <div class="bar"></div>
       <header>
         <h1>P Kalin Cammrina</h1>
         <p class="role">Cloud &amp; Cybersecurity · Computer Science Engineering Student</p>
         <p class="contact">
-          +91 96458 19045<i>·</i><a href="mailto:kalincammrina@gmail.com">kalincammrina@gmail.com</a><i>·</i
-          ><a href="https://linkedin.com/in/kalin-cammrina">linkedin.com/in/kalin-cammrina</a
-          ><i>·</i><a href="https://github.com/kalincammrina">github.com/kalincammrina</a><i>·</i>Trivandrum, India
+          +91 96458 19045<span class="sep">·</span><a href="mailto:kalincammrina@gmail.com">kalincammrina@gmail.com</a><span class="sep">·</span
+          ><a href="https://linkedin.com/in/kalin-cammrina">linkedin.com/in/kalin-cammrina</a><span class="sep">·</span
+          ><a href="https://github.com/kalincammrina">github.com/kalincammrina</a><span class="sep">·</span>Trivandrum, India
         </p>
       </header>
 
@@ -214,11 +246,11 @@
 
       <section class="skills">
         <h2>Skills</h2>
-        <p><b>Languages</b> — Python, JavaScript (ES6+), Java, HTML5 &amp; CSS3</p>
-        <p><b>Cloud &amp; security</b> — AWS (Lambda, S3, IAM, DynamoDB), boto3, Terraform, Kubernetes (k3s)</p>
-        <p><b>Security tooling</b> — GitHub Actions, Semgrep, Trivy, Gitleaks, Grafana</p>
-        <p><b>Frameworks &amp; tools</b> — Django, React, Node.js, Red Hat Enterprise Linux, scikit-learn</p>
-        <p><b>Everyday</b> — Git &amp; GitHub, VS Code</p>
+        <p><b>Languages</b><span class="sep">—</span>Python, JavaScript (ES6+), Java, HTML5 &amp; CSS3</p>
+        <p><b>Cloud &amp; security</b><span class="sep">—</span>AWS (Lambda, S3, IAM, DynamoDB), boto3, Terraform, Kubernetes (k3s)</p>
+        <p><b>Security tooling</b><span class="sep">—</span>GitHub Actions, Semgrep, Trivy, Gitleaks, Grafana</p>
+        <p><b>Frameworks &amp; tools</b><span class="sep">—</span>Django, React, Node.js, Red Hat Enterprise Linux, scikit-learn</p>
+        <p><b>Everyday</b><span class="sep">—</span>Git &amp; GitHub, VS Code</p>
       </section>
 
       <section>
@@ -347,7 +379,6 @@
             <li>Uses a local LLM to write plain-English summaries for each alert.</li>
           </ul>
         </div>
-      </section>
 
         <div class="entry">
           <div class="head">
@@ -366,7 +397,7 @@
             <h2>Highlights</h2>
             <p>Finalist, HACKELITE 2026 — SRM Institute of Science and Technology. Reached the grand finale of a
               24-hour hackathon after multiple elimination rounds.</p>
-            <p>Adobe University Hackathon participant, Aug 2026.</p>
+            <p style="margin-top:6px;">Adobe University Hackathon participant, Aug 2026.</p>
           </div>
           <div>
             <h2>Languages</h2>
