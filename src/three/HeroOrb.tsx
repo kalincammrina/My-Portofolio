@@ -26,7 +26,7 @@ const dotVertex = /* glsl */ `
     vec3 p = normalize(position) * (length(position) + sin(position.y * 5.0 + uTime * 1.1) * uAmp);
     vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * viewPosition;
-    gl_PointSize = aSize * uPixelRatio * (240.0 / -viewPosition.z);
+    gl_PointSize = aSize * uPixelRatio * (13.0 / -viewPosition.z);
     vDepth = -viewPosition.z;
   }
 `;
@@ -60,7 +60,7 @@ function useDotGeometry(count: number, spread: number) {
       positions[i * 3] = Math.cos(theta) * ring * radius;
       positions[i * 3 + 1] = y * radius;
       positions[i * 3 + 2] = Math.sin(theta) * ring * radius;
-      sizes[i] = 0.7 + Math.random() * 1.5;
+      sizes[i] = 0.9 + Math.random() * 1.4;
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -245,7 +245,7 @@ function Globe({ colors, drag }: { colors: OrbColors; drag: RefObject<DragState>
   return (
     <group ref={group} rotation={[0.28, -0.5, 0.1]}>
       <Grid color={colors.grid} />
-      <DotGlobe colors={colors} count={2600} />
+      <DotGlobe colors={colors} count={1900} />
       <Arcs color={colors.arc} base={colors.grid} />
       <Swift color={colors.accent} />
 

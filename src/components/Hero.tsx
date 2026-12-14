@@ -134,8 +134,8 @@ export default function Hero() {
               className="pointer-events-none absolute inset-[14%] rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, rgb(var(--glow) / 0.22), color-mix(in oklab, var(--accent-2) 12%, transparent) 48%, transparent 72%)",
-                filter: "blur(26px)",
+                  "radial-gradient(circle, rgb(var(--glow) / 0.16), color-mix(in oklab, var(--accent-2) 8%, transparent) 46%, transparent 68%)",
+                filter: "blur(18px)",
               }}
             />
 
