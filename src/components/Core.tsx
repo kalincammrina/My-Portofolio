@@ -161,7 +161,13 @@ export default function Core() {
                   filter: "blur(30px)",
                 }}
               />
-              <div className="card absolute inset-0 overflow-hidden rounded-[1.5rem]">
+              <div
+                className="absolute inset-0 overflow-hidden rounded-[1.5rem] border backdrop-blur-xl"
+                style={{
+                  borderColor: "var(--border)",
+                  background: "color-mix(in oklab, var(--bg-2) 62%, transparent)",
+                }}
+              >
                 <CoreCanvas mode={mode.id} />
 
                 <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[var(--muted)]">
