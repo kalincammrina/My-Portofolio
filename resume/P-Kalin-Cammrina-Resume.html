@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P Kalin Cammrina — Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      :root {
+        --ink: #10131a;
+        --body: #2b3138;
+        --muted: #5b636e;
+        --rule: #d7dbe0;
+        --accent: #144bb8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.42;
+        color: var(--body);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sheet {
+        width: 100%;
+        max-width: 190mm;
+        margin: 0 auto;
+        padding: 8mm 0 0;
+      }
+
+      /* ---------- header ---------- */
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 7px;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .role {
+        margin: 4px 0 0;
+        font-size: 10pt;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+      }
+
+      .contact {
+        margin: 6px 0 0;
+        font-size: 8.8pt;
+        color: var(--muted);
+      }
+
+      .contact a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .contact span + span::before {
+        content: "•";
+        margin: 0 6px;
+        color: #a8aeb6;
+      }
+
+      /* ---------- sections ---------- */
+      section {
+        margin-bottom: 11px;
+        break-inside: avoid;
+      }
+
+      h2 {
+        margin: 0 0 5px;
+        font-size: 8.2pt;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink);
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 3px;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      ul {
+        margin: 3px 0 0;
+        padding-left: 13px;
+      }
+
+      li {
+        margin: 0 0 1.5px;
+      }
+
+      .lead {
+        color: var(--body);
+      }
+
+      /* ---------- skill rows ---------- */
+      .row {
+        display: grid;
+        grid-template-columns: 42mm 1fr;
+        gap: 4px 8px;
+        padding: 1.5px 0;
+        break-inside: avoid;
+      }
+
+      .row dt {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .row dd {
+        margin: 0;
+      }
+
+      /* ---------- entries ---------- */
+      .entry {
+        break-inside: avoid;
+        margin-bottom: 8px;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .entry-title {
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 10pt;
+      }
+
+      .entry-title span {
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .entry-meta {
+        flex: 0 0 auto;
+        font-size: 8.6pt;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .stack {
+        font-size: 8.6pt;
+        color: var(--accent);
+        margin-top: 1px;
+      }
+
+      .certs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px 14px;
+      }
+
+      .certs div {
+        break-inside: avoid;
+      }
+
+      .certs em {
+        font-style: normal;
+        color: var(--muted);
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+      }
+
+      @media print {
+        body {
+          font-size: 9.4pt;
+        }
+
+        .sheet {
+          padding-top: 0;
+        }
+
+        a {
+          color: inherit;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <header>
+        <h1>P Kalin Cammrina</h1>
+        <p class="role">Cloud &amp; Cybersecurity · Computer Science Engineering Student</p>
+        <p class="contact">
+          <span>+91 96458 19045</span>
+          <span><a href="mailto:kalincammrina@gmail.com">kalincammrina@gmail.com</a></span>
+          <span><a href="https://linkedin.com/in/kalin-cammrina">linkedin.com/in/kalin-cammrina</a></span>
+          <span><a href="https://github.com/kalincammrina">github.com/kalincammrina</a></span>
+          <span>Trivandrum, India</span>
+        </p>
+      </header>
+
+      <section>
+        <h2>Profile</h2>
+        <p class="lead">
+          Third-year Computer Science Engineering student specialising in Cloud Computing (Honours), with a focus on
+          cloud platforms, cybersecurity and mobile application development. Red Hat Certified System Administrator
+          with NPTEL credentials in cloud computing and cyber security. Currently building hands-on cloud security
+          projects covering misconfiguration scanning, honeypots, DevSecOps pipelines and log-based threat detection.
+        </p>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="row">
+          <dt>Languages</dt>
+          <dd>Python, JavaScript (ES6+), Java, HTML5 &amp; CSS3</dd>
+        </dl>
+        <dl class="row">
+          <dt>Frameworks &amp; platforms</dt>
+          <dd>Django, Red Hat Enterprise Linux, React, Node.js</dd>
+        </dl>
+        <dl class="row">
+          <dt>Cloud &amp; security</dt>
+          <dd>AWS (Lambda, S3, IAM, DynamoDB), boto3, Terraform, Kubernetes (k3s), GitHub Actions, Semgrep, Trivy, Gitleaks, Grafana</dd>
+        </dl>
+        <dl class="row">
+          <dt>Tools</dt>
+          <dd>Git &amp; GitHub, VS Code, scikit-learn</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">
+              B.E. Computer Science and Engineering <span>— Cloud Computing Honours</span>
+            </p>
+            <p class="entry-meta">2024 – 2028</p>
+          </div>
+          <p>KPR Institute of Engineering and Technology · CGPA 7.82 / 10</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Entrepreneurship Advisory Trainee <span>— Maiyyam</span></p>
+            <p class="entry-meta">Sep 2026</p>
+          </div>
+          <p>Advised on early-stage product direction and go-to-market choices for student-led projects.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">AI-Enhanced UI/UX Design Intern <span>— InternEzy</span></p>
+            <p class="entry-meta">Jun 2026 – Jul 2026</p>
+          </div>
+          <ul>
+            <li>Integrated artificial intelligence APIs to improve user interface responsiveness.</li>
+            <li>Collaborated on building intuitive, dynamic web application frames.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Artificial Intelligence Trainee <span>— Maiyyam</span></p>
+            <p class="entry-meta">Jun 2026 – Jul 2026</p>
+          </div>
+          <ul>
+            <li>Explored machine learning regression models and foundational database sorting systems.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Frontend Developer Intern <span>— Academic Internship</span></p>
+            <p class="entry-meta">Dec 2025 – Jan 2026</p>
+          </div>
+          <ul>
+            <li>Developed frontend user interfaces over a two-week internship using Python Django.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Mobile App Developer <span>— WhiteHat Jr</span></p>
+            <p class="entry-meta">Jun 2020 – Aug 2021</p>
+          </div>
+          <ul>
+            <li>Created multi-scenario mobile mini-games and educational platform UI prototypes.</li>
+            <li>Implemented dynamic motion components and device event listeners.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Cloud Misconfiguration Scanner</p>
+            <p class="entry-meta">In progress</p>
+          </div>
+          <p class="stack">Python · boto3 · AWS Lambda · DynamoDB · React</p>
+          <ul>
+            <li>Scans an AWS account for public S3 buckets, open security groups and IAM users without MFA.</li>
+            <li>Runs on a schedule with AWS Lambda, stores findings in DynamoDB and shows them on a React dashboard.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Cloud Honeypot with Attack Map</p>
+            <p class="entry-meta">In progress</p>
+          </div>
+          <p class="stack">Cowrie · Terraform · Grafana</p>
+          <ul>
+            <li>Deploys a Cowrie SSH honeypot on a cloud VM with Terraform to capture real-world attack attempts.</li>
+            <li>Visualises attacker locations and statistics on a live Grafana attack map.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Secure CI/CD Pipeline (DevSecOps)</p>
+            <p class="entry-meta">In progress</p>
+          </div>
+          <p class="stack">Node.js · GitHub Actions · Semgrep · Trivy · Gitleaks · k3s</p>
+          <ul>
+            <li>Builds a GitHub Actions pipeline for a Node.js app with Semgrep (code), Trivy (images) and Gitleaks (secrets) scans.</li>
+            <li>Deploys to a Kubernetes (k3s) cluster only when every security check passes.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Mini SIEM with AI Alerts</p>
+            <p class="entry-meta">In progress</p>
+          </div>
+          <p class="stack">Python · scikit-learn (Isolation Forest) · local LLM</p>
+          <ul>
+            <li>Collects VM authentication logs and flags brute-force and unusual logins with Python rules and an Isolation Forest model.</li>
+            <li>Uses a locally hosted LLM to write plain-English incident summaries for each alert.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <p class="entry-title">Mentor Connect</p>
+            <p class="entry-meta">Prototype</p>
+          </div>
+          <p class="stack">HTML5 · CSS3 · UI prototyping</p>
+          <ul>
+            <li>Built web prototype layouts that make communication between mentors and learners easier.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <div class="certs">
+          <div>Red Hat Certified System Administrator (RHCSA) <em>· Red Hat, Apr 2026</em></div>
+          <div>NPTEL Cloud Computing <em>· Elite, Jan–Apr 2025</em></div>
+          <div>NPTEL Practical Cyber Security for Practitioners <em>· Elite, Jul–Oct 2025</em></div>
+          <div>NPTEL Cyber Security and Privacy <em>· Elite, Jul–Oct 2025</em></div>
+          <div>NPTEL Introduction to Industry 4.0 and IIoT <em>· Elite + Silver, Jan–Apr 2026</em></div>
+          <div>NPTEL Privacy and Security in Online Social Media <em>· Elite, Jul–Oct 2026</em></div>
+          <div>Certified Mobile App Developer <em>· WhiteHat Jr</em></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="two">
+          <div>
+            <h2>Achievements</h2>
+            <ul>
+              <li>
+                <strong>Finalist, HACKELITE 2026</strong> — SRM Institute of Science and Technology, Vadapalani (Feb 2026).
+                Reached the grand finale of a 24-hour hackathon through multiple elimination rounds.
+              </li>
+              <li><strong>Adobe University Hackathon</strong> — participant (Aug 2026).</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Languages</h2>
+            <p>English (Fluent) · Malayalam (Native) · Tamil (Fluent) · Hindi (Conversational) · German (Basic)</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
