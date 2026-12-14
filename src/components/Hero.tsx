@@ -1,215 +1,90 @@
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Cloud,
-  Code2,
-  Download,
-  Github,
-  Linkedin,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
-import { person } from "../data/portfolio";
+import { ArrowUpRight, Download, Github, Linkedin, MapPin, MousePointer2 } from "lucide-react";
+import { metrics, person } from "../data/portfolio";
 import TypingText from "./TypingText";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0 },
 };
 
-function CodeRow({ k, v, last }: { k: string; v: string; last?: boolean }) {
-  return (
-    <div className="pl-3">
-      <span className="text-[var(--accent-3)]">{k}</span>
-      <span className="text-[var(--muted)]">: </span>
-      <span className="text-[var(--text)]">{v}</span>
-      {last ? null : <span className="text-[var(--muted)]">,</span>}
-    </div>
-  );
-}
-
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[21rem] sm:max-w-[27rem] lg:max-w-[32rem]">
-      <div aria-hidden="true" className="orbit-halo absolute inset-[-12%] rounded-full" />
-
-      <div aria-hidden="true" className="absolute inset-0 rounded-full border border-[var(--border)]" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-[7%] rounded-full border border-dashed border-[var(--border)] spin-slow"
-      />
-      <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-[var(--border)]" />
-
-      <div aria-hidden="true" className="orbit-ring absolute inset-[2%] rounded-full spin-slow" />
-
-      <div aria-hidden="true" className="absolute inset-[7%] spin-reverse">
-        <span className="orbit-dot absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-2)]" />
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-1/2 top-1/2 w-[82%] -translate-x-1/2 -translate-y-1/2"
-      >
-        <div
-          className="overflow-hidden rounded-2xl border border-[var(--border-strong)] backdrop-blur-xl"
-          style={{
-            background: "color-mix(in oklab, var(--bg-2) 92%, transparent)",
-            boxShadow: "0 40px 110px -55px rgb(var(--glow) / 1)",
-          }}
-        >
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-3 py-2">
-            <div className="flex gap-1.5" aria-hidden="true">
-              <span className="size-1.5 rounded-full bg-[var(--accent)]" />
-              <span className="size-1.5 rounded-full bg-[var(--accent-2)]" />
-              <span className="size-1.5 rounded-full bg-[var(--accent-3)]" />
-            </div>
-            <span className="font-mono text-[0.58rem] tracking-wide text-[var(--muted)]">profile.ts</span>
-          </div>
-
-          <div className="px-3 py-3.5 font-mono text-[0.62rem] leading-[1.85] sm:text-[0.72rem]">
-            <div>
-              <span className="text-[var(--accent-2)]">const</span>{" "}
-              <span className="text-[var(--text)]">kalin</span>
-              <span className="text-[var(--muted)]"> = {"{"}</span>
-            </div>
-            <CodeRow k="degree" v={'"B.E. CSE"'} />
-            <CodeRow k="year" v={"3"} />
-            <CodeRow k="honours" v={'"Cloud Computing"'} />
-            <CodeRow k="cgpa" v={"7.82"} />
-            <CodeRow k="stack" v={'["Java", "Python", "JS"]'} last />
-            <div className="text-[var(--muted)]">{"}"};</div>
-          </div>
-
-          <div className="flex items-center justify-between border-t border-[var(--border)] px-3 py-2 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-[var(--muted)]">
-            <span>2024 — 2028</span>
-            <span className="flex items-center gap-1.5 text-[var(--accent-2)]">
-              <span className="size-1 rounded-full bg-[var(--accent-2)]" />
-              building
-            </span>
-          </div>
-        </div>
-      </motion.div>
-
-      <div className="absolute left-0 top-[14%] hidden sm:block">
-        <div className="float-slow chip bg-[color-mix(in_oklab,var(--bg-2)_86%,transparent)] px-3 py-1.5 text-[var(--text)] shadow-lg backdrop-blur-md">
-          <Cloud className="size-3 text-[var(--accent-2)]" aria-hidden="true" /> Cloud Computing
-        </div>
-      </div>
-      <div className="absolute right-0 top-[6%] hidden sm:block" style={{ animationDelay: "1.4s" }}>
-        <div
-          className="float-slow chip px-3 py-1.5 text-[var(--text)] shadow-lg backdrop-blur-md"
-          style={{ background: "color-mix(in oklab, var(--bg-2) 86%, transparent)", animationDelay: "1.4s" }}
-        >
-          <Smartphone className="size-3 text-[var(--accent-3)]" aria-hidden="true" /> Mobile UI
-        </div>
-      </div>
-      <div className="absolute bottom-[16%] left-[-2%] hidden sm:block">
-        <div
-          className="float-slow chip px-3 py-1.5 text-[var(--text)] shadow-lg backdrop-blur-md"
-          style={{ background: "color-mix(in oklab, var(--bg-2) 86%, transparent)", animationDelay: "2.3s" }}
-        >
-          <ShieldCheck className="size-3 text-[var(--accent-2)]" aria-hidden="true" /> Cyber Security
-        </div>
-      </div>
-      <div className="absolute bottom-[6%] right-0 hidden sm:block">
-        <div
-          className="float-slow chip px-3 py-1.5 text-[var(--text)] shadow-lg backdrop-blur-md"
-          style={{ background: "color-mix(in oklab, var(--bg-2) 86%, transparent)", animationDelay: "0.7s" }}
-        >
-          <Sparkles className="size-3 text-[var(--accent-3)]" aria-hidden="true" /> AI APIs
-        </div>
-      </div>
-    </div>
-  );
-}
+const profileRows = [
+  { label: "studying", value: "B.E. Computer Science · 3rd year" },
+  { label: "honours", value: "Cloud Computing" },
+  { label: "stack", value: "JavaScript · Python · Java" },
+  { label: "inbox", value: person.email },
+];
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="glow-orb"
-          style={{ width: "40rem", height: "40rem", left: "-14rem", top: "-16rem", background: "rgb(var(--glow) / 0.28)" }}
-        />
-        <div
-          className="glow-orb"
-          style={{
-            width: "26rem",
-            height: "26rem",
-            right: "-6rem",
-            top: "4rem",
-            background: "color-mix(in oklab, var(--accent-3) 26%, transparent)",
-          }}
-        />
-      </div>
+    <section
+      id="home"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-28 md:pb-28 md:pt-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
+        style={{
+          background:
+            "linear-gradient(90deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 74%, transparent) 32%, transparent 60%)",
+        }}
+      />
 
-      <div className="shell relative">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-6">
+      <div className="shell relative z-10 w-full">
+        <motion.div
+          initial="hidden"
+          animate="show"
+          transition={{ staggerChildren: 0.08 }}
+          className="grid gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:items-end"
+        >
           <div>
             <motion.div
-              initial="hidden"
-              animate="show"
               variants={fadeUp}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3"
+              className="flex flex-wrap items-center gap-2.5"
             >
               <span className="chip px-3 py-1.5 text-[var(--text)]">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent-2)] opacity-75" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent-2)] opacity-70" />
                   <span className="relative inline-flex size-1.5 rounded-full bg-[var(--accent-2)]" />
                 </span>
-                Third year · B.E. CSE
+                Open to internships · 2026
               </span>
-              <span className="chip px-3 py-1.5">KPR Institute of Engineering and Technology</span>
+              <span className="chip px-3 py-1.5">
+                <MapPin className="size-3 text-[var(--accent-2)]" aria-hidden="true" />
+                {person.location}
+              </span>
             </motion.div>
 
-            <motion.h1
-              initial="hidden"
-              animate="show"
+            <motion.p
               variants={fadeUp}
-              transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 font-display text-[clamp(2.9rem,9vw,5.1rem)] font-semibold leading-[0.94] tracking-[-0.045em]"
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-8 font-mono text-[0.62rem] uppercase tracking-[0.24em] text-[var(--accent-2)]"
             >
-              <span className="name-solid block">
-                <span className="text-[var(--accent-3)]">P</span> Kalin
-              </span>
-              <span className="name-gradient block pb-1">Cammrina</span>
+              {person.role}
+            </motion.p>
+
+            <motion.h1
+              variants={fadeUp}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 font-display text-[clamp(3.1rem,10.5vw,7rem)] font-semibold uppercase leading-[0.84] tracking-[-0.05em]"
+            >
+              <span className="block text-[var(--text)]">P Kalin</span>
+              <span className="text-outline block">Cammrina</span>
             </motion.h1>
 
             <motion.p
-              initial="hidden"
-              animate="show"
               variants={fadeUp}
-              transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.16em] text-[var(--muted)] sm:text-[0.72rem]"
-            >
-              Computer Science Engineering Student
-              <span className="mx-2 text-[var(--accent-2)]" aria-hidden="true">
-                /
-              </span>
-              Aspiring Full Stack Developer
-            </motion.p>
-
-            <motion.p
-              initial="hidden"
-              animate="show"
-              variants={fadeUp}
-              transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-[var(--muted)] sm:text-base"
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-8 max-w-lg text-[0.95rem] leading-relaxed text-[var(--muted)]"
             >
               {person.intro}
             </motion.p>
 
             <motion.div
-              initial="hidden"
-              animate="show"
               variants={fadeUp}
-              transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 flex items-center gap-2 font-mono text-[0.78rem] text-[var(--muted)] sm:text-[0.85rem]"
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 flex items-center gap-2 font-mono text-[0.78rem] text-[var(--muted)]"
             >
               <span className="text-[var(--accent-2)]" aria-hidden="true">
                 ▸
@@ -224,14 +99,12 @@ export default function Hero() {
             </motion.div>
 
             <motion.div
-              initial="hidden"
-              animate="show"
               variants={fadeUp}
-              transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-wrap items-center gap-3"
             >
               <a href="#projects" className="btn btn-primary group">
-                Explore My Work
+                Explore the work
                 <ArrowUpRight
                   className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -242,7 +115,7 @@ export default function Hero() {
                 download
                 aria-label="Download resume"
                 title="Download resume"
-                className="btn btn-primary group shrink-0"
+                className="btn btn-ghost group"
               >
                 <Download
                   className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
@@ -250,64 +123,92 @@ export default function Hero() {
                 />
                 Resume
               </a>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={fadeUp}
-              transition={{ duration: 0.7, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.78rem] text-[var(--muted)]"
-            >
-              <span className="flex items-center gap-1">
-                <a
-                  href={person.github}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label="GitHub profile"
-                  className="grid size-8 place-items-center rounded-lg border border-[var(--border)] transition-colors hover:border-[var(--accent-2)] hover:text-[var(--accent-2)]"
-                >
-                  <Github className="size-3.5" />
-                </a>
-                <a
-                  href={person.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label="LinkedIn profile"
-                  className="grid size-8 place-items-center rounded-lg border border-[var(--border)] transition-colors hover:border-[var(--accent-2)] hover:text-[var(--accent-2)]"
-                >
-                  <Linkedin className="size-3.5" />
-                </a>
-                <a
-                  href={person.leetcode}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label="LeetCode profile"
-                  className="grid size-8 place-items-center rounded-lg border border-[var(--border)] transition-colors hover:border-[var(--accent-2)] hover:text-[var(--accent-2)]"
-                >
-                  <Code2 className="size-3.5" />
-                </a>
-                <a
-                  href={person.hackerrank}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label="HackerRank profile"
-                  className="grid size-8 place-items-center rounded-lg border border-[var(--border)] transition-colors hover:border-[var(--accent-2)] hover:text-[var(--accent-2)]"
-                >
-                  <Terminal className="size-3.5" />
-                </a>
+              <span className="ml-1 flex items-center gap-1">
+                {[
+                  { href: person.github, label: "GitHub profile", Icon: Github },
+                  { href: person.linkedin, label: "LinkedIn profile", Icon: Linkedin },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={label}
+                    className="grid size-9 place-items-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-[var(--accent-2)] hover:text-[var(--accent-2)]"
+                  >
+                    <Icon className="size-[0.95rem]" aria-hidden="true" />
+                  </a>
+                ))}
               </span>
             </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.15 }}
+          <motion.aside
+            variants={fadeUp}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
           >
-            <HeroVisual />
-          </motion.div>
-        </div>
+            <div className="card p-5 sm:p-6">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-[var(--muted)]">
+                  Live profile
+                </span>
+                <span className="flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[var(--accent-2)]">
+                  <span className="relative flex size-1.5">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent-2)] opacity-70" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-[var(--accent-2)]" />
+                  </span>
+                  WebGL
+                </span>
+              </div>
+
+              <dl className="mt-4 divide-y divide-[var(--border)]">
+                {profileRows.map((row) => (
+                  <div key={row.label} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-3 py-2.5">
+                    <dt className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+                      {row.label}
+                    </dt>
+                    <dd className="truncate text-[0.82rem] leading-snug text-[var(--text)]">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <p className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+                <MousePointer2 className="size-3 shrink-0 text-[var(--accent-2)]" aria-hidden="true" />
+                Move the pointer — the field tilts
+              </p>
+            </div>
+          </motion.aside>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="mt-12 flex flex-col gap-6 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 sm:gap-x-12">
+            {metrics.map((metric) => (
+              <div key={metric.label}>
+                <dd className="font-display text-2xl font-semibold leading-none tracking-tight">
+                  {metric.value}
+                  <span className="ml-1 font-mono text-[0.6rem] font-normal text-[var(--muted)]">
+                    {metric.suffix}
+                  </span>
+                </dd>
+                <dt className="mt-2 font-mono text-[0.53rem] uppercase leading-relaxed tracking-[0.14em] text-[var(--muted)]">
+                  {metric.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+
+          <p className="max-w-[17rem] font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.14em] text-[var(--muted)]">
+            Scroll — the field folds from sphere to helix, wave and galaxy.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

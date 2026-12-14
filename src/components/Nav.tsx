@@ -6,6 +6,7 @@ import { person } from "../data/portfolio";
 const links = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "core", label: "Core" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "credentials", label: "Credentials" },
@@ -66,7 +67,7 @@ export default function Nav() {
             : "border-b border-transparent"
         }`}
       >
-        <div className="shell flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+        <div className="shell flex h-16 items-center justify-between gap-3 md:h-[4.5rem]">
           <a href="#home" className="group flex items-center gap-3" aria-label="Kalin Cammrina — home">
             <span
               className="grid size-9 place-items-center rounded-xl border border-[var(--border-strong)] font-display text-sm font-semibold text-[var(--text)] transition-colors duration-300 group-hover:border-[var(--accent-2)]"
@@ -78,13 +79,13 @@ export default function Nav() {
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block text-[1rem] font-medium tracking-tight">Kalin Cammrina</span>
-              <span className="block font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[var(--muted)]">
-                CS Engineering
+              <span className="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[var(--muted)]">
+                Cloud &amp; Mobile
               </span>
             </span>
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             {links.map((link) => {
               const isActive = active === link.id;
               return (
@@ -92,7 +93,7 @@ export default function Nav() {
                   key={link.id}
                   href={`#${link.id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative rounded-lg px-3 py-2 text-[1.06rem] transition-colors duration-200 ${
+                  className={`relative rounded-lg px-2.5 py-2 text-[0.98rem] transition-colors duration-200 ${
                     isActive ? "text-[var(--text)]" : "text-[var(--muted)] hover:text-[var(--text)]"
                   }`}
                 >
@@ -112,7 +113,7 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="hidden items-center gap-1.5 rounded-lg bg-[var(--text)] px-3.5 py-2 text-[0.98rem] font-medium text-[var(--bg)] transition-transform duration-300 hover:-translate-y-0.5 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg bg-[var(--text)] px-3.5 py-2 text-[0.95rem] font-medium text-[var(--bg)] transition-transform duration-300 hover:-translate-y-0.5 md:inline-flex"
             >
               Let&apos;s talk
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -132,62 +133,60 @@ export default function Nav() {
       </div>
 
       {open ? (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden"
-          >
-            <div className="shell pt-3">
-              <div className="card overflow-hidden p-3" style={{ background: "var(--bg-2)" }}>
-                <nav aria-label="Mobile" className="flex flex-col">
-                  {links.map((link, i) => (
-                    <a
-                      key={link.id}
-                      href={`#${link.id}`}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-lg px-3 py-3 text-[1.06rem] text-[var(--text)] transition-colors hover:bg-[var(--surface-strong)]"
-                    >
-                      {link.label}
-                      <span className="font-mono text-[0.65rem] text-[var(--muted)]">
-                        0{i + 1}
-                      </span>
-                    </a>
-                  ))}
-                </nav>
-                <div className="mt-2 flex items-center gap-2 border-t border-[var(--border)] pt-3">
+        <motion.div
+          id="mobile-menu"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:hidden"
+        >
+          <div className="shell pt-3">
+            <div className="card overflow-hidden p-3" style={{ background: "var(--bg-2)" }}>
+              <nav aria-label="Mobile" className="flex flex-col">
+                {links.map((link, i) => (
                   <a
-                    href={person.resumePath}
-                    download
+                    key={link.id}
+                    href={`#${link.id}`}
                     onClick={() => setOpen(false)}
-                    className="btn btn-primary flex-1 text-[0.8rem]"
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-[1.02rem] text-[var(--text)] transition-colors hover:bg-[var(--surface-strong)]"
                   >
-                    <Download className="size-4" aria-hidden="true" /> Resume
+                    {link.label}
+                    <span className="font-mono text-[0.65rem] text-[var(--muted)]">0{i + 1}</span>
                   </a>
-                  <a
-                    href={person.github}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label="GitHub"
-                    className="btn btn-ghost size-11 p-0"
-                  >
-                    <Github className="size-4" />
-                  </a>
-                  <a
-                    href={person.linkedin}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label="LinkedIn"
-                    className="btn btn-ghost size-11 p-0"
-                  >
-                    <Linkedin className="size-4" />
-                  </a>
-                </div>
+                ))}
+              </nav>
+              <div className="mt-2 flex items-center gap-2 border-t border-[var(--border)] pt-3">
+                <a
+                  href={person.resumePath}
+                  download
+                  onClick={() => setOpen(false)}
+                  className="btn btn-primary flex-1 text-[0.8rem]"
+                >
+                  <Download className="size-4" aria-hidden="true" /> Resume
+                </a>
+                <a
+                  href={person.github}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="GitHub"
+                  className="btn btn-ghost size-11 p-0"
+                >
+                  <Github className="size-4" />
+                </a>
+                <a
+                  href={person.linkedin}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="LinkedIn"
+                  className="btn btn-ghost size-11 p-0"
+                >
+                  <Linkedin className="size-4" />
+                </a>
               </div>
             </div>
-          </motion.div>
-        ) : null}
+          </div>
+        </motion.div>
+      ) : null}
     </header>
   );
 }
