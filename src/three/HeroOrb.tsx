@@ -79,9 +79,10 @@ const fragmentShader = /* glsl */ `
     float spec = pow(clamp(dot(reflect(-L, N), V), 0.0, 1.0), 34.0);
 
     vec3 color = uBase;
-    color += uGlow * diffuse * (0.4 + 0.6 * smoothstep(0.25, 0.8, vNoise));
-    color += uRim * fresnel * (0.5 + 0.35 * vNoise);
-    color += uRim * outline * 0.8;
+    color += uGlow * 0.16;
+    color += uGlow * diffuse * (0.45 + 0.55 * smoothstep(0.25, 0.8, vNoise));
+    color += uRim * fresnel * 0.6;
+    color += uRim * outline * 0.95;
     color += uRim * smoothstep(0.68, 0.9, vNoise) * 0.18;
     color += vec3(1.0) * spec * 0.75;
     gl_FragColor = vec4(color, 1.0);
@@ -233,7 +234,7 @@ export default function HeroOrb() {
 
   const colors = useMemo<OrbColors>(
     () => ({
-      base: dark ? "#070d19" : "#0a1120",
+      base: dark ? "#0c1526" : "#0d1728",
       glow: dark ? "#1d4bb8" : "#3d6fd8",
       rim: dark ? "#D4FF24" : "#2a5ee8",
     }),
